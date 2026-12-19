@@ -4,6 +4,8 @@ Last updated: 19 December 2026 (authoring session in the Freecode cloud workspac
 
 ## Owner upload package
 - `Orbit-source.zip` (39 files, verified) contains the full GitHub-ready source — no `node_modules/`, `dist/`, `wrangler.jsonc` or `freecode.jsonc`. Extract it into the new `purysho/Orbit` repo folder and commit file by file (GitHub's web uploader cannot unpack ZIPs).
+- CI typecheck fixed (owner report, 19 Dec 2026): `tsc` previously printed help and exited 1 because there was no `tsconfig.json` and TypeScript was not a dependency. Added `tsconfig.json` (`tsc -p tsconfig.json`, syntax-check of the JS sources) and `typescript` to devDependencies + lockfile; `npm run typecheck`, `npm test` (14 tests) and `npm run build` all pass locally.
+- E2E completed: `tests/e2e.spec.js` (demo → generate → present → finish, pause/resume, Chinese toggle, download-panel links), `playwright.config.js` serving the production `dist/` via `scripts/serve-dist.mjs` (matches Pages), and CI already installs Chromium with `--with-deps` before `npm run test:e2e`. The e2e suite could not execute in the authoring sandbox (missing OS libraries for headless Chromium, install blocked) — it must be confirmed green in GitHub Actions; that is the authoritative run. Locally: `npx playwright install --with-deps chromium && npm run test:e2e`.
 - After upload: Settings → Pages → Source: **GitHub Actions**, then push `main` to deploy. Push tag `v1.0.0` to publish desktop installers. See `docs/testing.md` for the post-upload test checklist.
 
 ## Verified in this workspace
