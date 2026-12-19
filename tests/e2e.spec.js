@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('demo → generate → present → finish flow', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Orbit' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Orbit', exact: true })).toBeVisible();
 
   // Load the fictional demo roster + sample activity.
   await page.locator("[data-act='demo']").first().click();
