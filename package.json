@@ -1,0 +1,32 @@
+{
+  "name": "orbit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Orbit — new partners, new conversations. Timed speaking rounds with rotating partners for classrooms. Local-first, offline, no accounts.",
+  "license": "MIT",
+  "author": "Purysho",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --allowJs --checkJs false",
+    "lint": "eslint public electron scripts tests || true",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run test && npm run build",
+    "desktop": "npm run build && electron .",
+    "desktop:smoke": "npm run build && electron . --smoke",
+    "desktop:build": "npm run build && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9.17.0",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
