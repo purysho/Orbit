@@ -1,73 +1,81 @@
 # Orbit
-New partners. New conversations. More opportunities to speak.
 
-[Launch Orbit in your browser](https://purysho.github.io/Orbit/)
+**New partners. New conversations. More opportunities to speak.**
+Timed speaking rounds with fair, rotating partners for language classrooms — paste a roster, mark who's present, and Orbit generates the pairings. It runs entirely on your device: no account, no student devices, no internet needed during the lesson.
 
-## Download Orbit
+### ▶ [Open Orbit — live web app](https://purysho.github.io/Orbit/)
 
-| Platform | One-click download |
-| --- | --- |
-| Windows (64-bit) | [Download EXE](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Windows-x64-Setup.exe) |
-| macOS (Apple Silicon) | [Download DMG](https://github.com/purysho/Orbit/releases/latest/download/Orbit-macOS-arm64.dmg) |
-| macOS (Intel) | [Download DMG](https://github.com/purysho/Orbit/releases/latest/download/Orbit-macOS-x64.dmg) |
-| Linux (64-bit, portable) | [Download AppImage](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Linux-x64.AppImage) |
-| Debian / Ubuntu (64-bit) | [Download DEB](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Linux-x64.deb) |
+## Download
 
-[Verify SHA-256 checksums](https://github.com/purysho/Orbit/releases/latest/download/SHA256SUMS.txt) · [All releases](https://github.com/purysho/Orbit/releases)
+[![Download Orbit for Windows x64](https://img.shields.io/badge/Download-Windows%20x64-0067c0?style=for-the-badge)](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Windows-x64-Setup.exe)
+[![Download Orbit for macOS (Apple Silicon)](https://img.shields.io/badge/Download-macOS%20(Apple%20Silicon)-2f2f2f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Orbit/releases/latest/download/Orbit-macOS-arm64.dmg)
+[![Download Orbit for macOS (Intel)](https://img.shields.io/badge/Download-macOS%20(Intel)-2f2f2f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Orbit/releases/latest/download/Orbit-macOS-x64.dmg)
+[![Download Orbit for Linux AppImage](https://img.shields.io/badge/Download-Linux%20AppImage-fcc624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Linux-x64.AppImage)
+[![Download Orbit for Debian and Ubuntu](https://img.shields.io/badge/Download-Debian%20%2F%20Ubuntu-a80030?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/purysho/Orbit/releases/latest/download/Orbit-Linux-x64.deb)
 
-> **Status:** desktop downloads become available after the first `v1.0.0` tag is pushed and the *Build desktop installers* workflow publishes the Release. Until then the links above will 404 — see [HANDOFF.md](HANDOFF.md).
-> Installers are unsigned: Windows may show SmartScreen (*More info → Run anyway*); on macOS, right-click the app → *Open* on first launch. Linux AppImage: `chmod +x Orbit-Linux-x64.AppImage` then run it.
+The Windows installer is one-click (per-user, no admin rights). macOS and Linux builds are unsigned/ad-hoc signed, so the first launch shows a warning — see [Desktop installers](#desktop-installers) below. Verify your download with the [SHA-256 checksums](https://github.com/purysho/Orbit/releases/latest/download/SHA256SUMS.txt), or browse [all releases](https://github.com/purysho/Orbit/releases).
 
-Orbit helps a teacher run repeated speaking rounds with changing partners — no accounts, no student devices, and no internet needed during the lesson. Paste a roster, mark who is present, choose rounds and timing, preview the pairings, project them, start the timer, and rotate. Everything is stored only on your device.
+> **Status:** the download badges go live with the first `v1.0.0` Release — push the tag and GitHub Actions builds, smoke-tests and publishes all five installers. Until then the links return 404; see [HANDOFF.md](HANDOFF.md).
+
+Orbit helps a teacher run repeated speaking rounds with changing partners — no manually drawing names or rearranging lists. Paste a roster, choose 4 rounds of 90 seconds, preview the pairings, project them, start the timer, and rotate. Everything is stored only on your device.
+
+![Orbit — New partners. New conversations.](public/icons/social-preview.png)
 
 ## Screenshots
 
-> Screenshots are not yet captured in this repository — run the app locally (see *Build from source*) and capture the presentation, preview and phone views into `public/screenshots/` before adding them here. Never add mock-ups.
+Genuine captures of the built app, taken with Playwright Chromium using the fictional demo class.
+
+| Preview: every round, no repeats | Presentation: projector view | 中文 interface |
+| --- | --- | --- |
+| ![Orbit preview showing four rounds of pairings with prompts](public/screenshots/preview.jpg) | ![Orbit presentation view with a large prompt, round number and countdown](public/screenshots/presentation.jpg) | ![Orbit running in Simplified Chinese](public/screenshots/chinese.jpg) |
+
+More: [roster setup](public/screenshots/roster.jpg) · [phone](public/screenshots/phone.jpg)
+
+## Status
+
+- **Version:** 1.0.0 · **Repository:** purysho/Orbit · **Live app:** https://purysho.github.io/Orbit/
+- **Verified:** 14 unit/property tests + 3 Playwright acceptance tests pass; production build passes; pairing engine validated independently.
+- **Not yet done:** first `v1.0.0` tag → desktop Release (badges above activate then); installer signing/notarisation; native launch checks on real Windows/macOS machines.
+
+## What Orbit does
+
+## First steps in the app
+
+1. **Load the demo lesson** — a fictional roster and a complete sample activity, no setup needed. Or paste your own roster (one name per line; Chinese names welcome) / import a CSV with a `displayName` column, and mark who is present. Duplicate names are kept and shown as *Sam (1), Sam (2)*.
+2. **Configure**: rounds (1–20), speaking time, changeover, simultaneous conversation or alternating A/B turns, trio or rotating bye for odd numbers, optional pair exclusions, seed and prompt order. Expected total duration is shown as you type.
+3. **Preview** every round — pairs, trios, byes, repeated-partner warnings and role balance. Swap students within a future round if you need to; every swap is validated.
+4. **Present**: large prompt, round number, countdown, current partners and clear A/B role labels. Space starts/pauses, ← → move between rounds, F is fullscreen. Between rounds you can update attendance — future rounds regenerate, completed history never changes.
+5. **Finish**: summary of distinct partners, repeats and byes, then export the plan as CSV, print it, or save a JSON backup.
 
 ## Quick start
 
-1. Open Orbit in your browser (or install the desktop app).
-2. **Load the demo lesson** — a fictional roster and a complete sample activity, no setup needed. Or paste your own roster (one name per line) / import a CSV with a `displayName` column, and mark who is present.
-3. **Configure**: rounds (1–20), speaking time, changeover, simultaneous or alternating A/B turns, trio or rotating bye for odd numbers, optional pair exclusions and prompt sequence.
-4. **Preview** every round; swap students within a future round if you need to. Warnings call out repeated partners.
-5. **Present**: large prompt, partners, clear A/B roles and a deadline-based timer. Space pauses/resumes, ← → move between rounds, F is fullscreen.
-6. **Finish**: summary of partners and repeats, then export the plan as CSV, print it, or save a JSON backup.
-
-## What it does well
-
-- **Fair pairings**: for even rosters the circle method guarantees every pair meets exactly once across a full cycle. Odd numbers use a rotating bye or a balanced trio (trio encounters are honestly counted as repeats). Exclusions are hard constraints — Orbit never silently relaxes them, and keeps your last valid plan if attendance changes make a round impossible.
-- **Classroom-ready presentation**: 16:9-friendly, large type, group numbers for big classes, optional locally generated chime (no external audio), reduced-motion support, and recovery to a paused state after reload/sleep.
-- **Bilingual**: full British English / 简体中文 interface, projector language toggle (English, 中文, or both), and 12 original sample prompts with translations and sentence starters.
-- **Private by design**: no backend, no analytics, no telemetry, no remote fonts or CDN assets at runtime. Data lives in your browser/device storage; local storage is not encryption, so use pseudonyms where possible and erase data on shared computers (Settings).
-
-## Install as an app
-
-- **Browser / PWA**: open the live site once while online; the service worker then caches the app for offline lessons.
-- **Desktop**: use the one-click installers above. Windows is a per-user NSIS setup (no admin rights). macOS ships separate Apple Silicon and Intel DMGs (ad-hoc signed, unsigned by a paid certificate). Linux offers a portable AppImage and a `.deb` for Debian/Ubuntu.
-- Note: GitHub Pages may be unreachable from some networks (including parts of mainland China) — the desktop apps work fully offline once installed.
-
-## Data and privacy
-
-See [docs/privacy.md](docs/privacy.md). Short version: display names only, stored locally; exports are yours to handle carefully; Settings → *Erase all Orbit data* removes everything on the device.
-
-## Build from source
+```bash
+npm ci
+npm run verify        # unit tests + production build
+npm run test:e2e      # browser acceptance tests (demo flow, 中文 toggle, download links)
+```
 
 Requires Node 22+.
 
-```bash
-npm ci
-npm run verify        # tests + build
-npm run test:e2e      # browser acceptance tests (needs Playwright browsers)
-npm run desktop:build # installer for the current OS only
-```
+## Install as an app / Desktop installers
 
-On a `v*` tag whose number matches `package.json`, GitHub Actions builds all five installers, smoke-tests each unpacked app, verifies SHA-256 checksums, and publishes a GitHub Release. A manual workflow_dispatch run builds candidate installers as artifacts only — it does **not** publish a Release.
+- **Browser / PWA:** open the live site once while online; the service worker then caches everything for offline lessons.
+- **Windows (x64):** `Orbit-Windows-x64-Setup.exe` — one-click, per-user NSIS install (no admin). unsigned: SmartScreen may appear → *More info → Run anyway*.
+- **macOS:** pick your chip — `Orbit-macOS-arm64.dmg` (Apple Silicon) or `Orbit-macOS-x64.dmg` (Intel). Ad-hoc signed, unsigned by a paid certificate: right-click the app → *Open* on first launch.
+- **Linux (x64):** `Orbit-Linux-x64.AppImage` (portable; run `chmod +x` first) or `Orbit-Linux-x64.deb` for Debian/Ubuntu.
+
+Note: GitHub Pages can be slow or unreachable from some networks (including parts of mainland China) — the desktop apps work fully offline once installed.
+
+## Data and privacy
+
+See [docs/privacy.md](docs/privacy.md). Short version: display names only, stored locally on your device; no backend, analytics or telemetry. Local storage is not encryption, so use pseudonyms where possible and erase data on shared computers (Settings → *Erase all Orbit data*).
 
 ## Project layout
 
 ```
-public/      the app (domain engine, UI, i18n, prompts, PWA)
-electron/    desktop shell (private orbit:// protocol, sandboxed)
+public/      the app (pairing engine, teacher workflow, i18n, PWA, screenshots)
+electron/    desktop shell (private orbit:// protocol, sandboxed, no IPC)
+scripts/     screenshot capture + after-pack signing hook
 tests/       unit/property tests + Playwright acceptance tests
 docs/        architecture, privacy, testing, release
 .github/     CI, Pages and desktop-release workflows
@@ -75,7 +83,11 @@ docs/        architecture, privacy, testing, release
 
 ## Documentation
 
-- [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Testing](docs/testing.md) · [Release & shipping playbook](docs/release.md) · [Handoff](HANDOFF.md)
+- [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Testing](docs/testing.md) · [Release & shipping](docs/release.md) · [Handoff](HANDOFF.md)
+
+## How Orbit pairs fairly
+
+For even rosters the circle method guarantees every pair meets exactly once across a full cycle. Odd numbers use a rotating bye, or a balanced trio where all three pairwise meetings honestly count as repeats. Exclusions are hard constraints — Orbit never silently relaxes them, and keeps your last valid plan if an attendance change makes a round impossible.
 
 ## License
 

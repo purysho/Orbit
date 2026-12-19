@@ -157,16 +157,20 @@ function downloadsBlock() {
       <h3>${esc(title)} ${platform === key ? `<span class="match-tag">${esc(T('matchesDevice'))}</span>` : ''}</h3>
       <p>${esc(sub)}</p>${extra}
     </div>`;
+  const badge = (href, label, cls) => `<a class="dl-badge ${cls}" href="${href}">${label}</a>`;
   return `<section class="downloads" aria-label="${esc(T('downloadTitle'))}">
     <h2>${esc(T('downloadTitle'))}</h2><p>${esc(T('downloadDesktop'))}</p>
     ${!DOWNLOADS_READY ? `<p class="warn" role="status">${esc(T('stillPublishing'))}</p>` : ''}
-    <div class="dl-grid">
-      ${card('windows', T('windows'), 'Windows 10/11 · 64-bit', `<a class="btn primary" href="${DOWNLOAD_ASSETS.windows}">EXE · one-click setup →</a>`)}
-      ${card('mac', T('macos'), 'macOS', `<a class="btn" href="${DOWNLOAD_ASSETS.macArm}">Apple Silicon (DMG) →</a> <a class="btn" href="${DOWNLOAD_ASSETS.macIntel}">Intel (DMG) →</a>`)}
-      ${card('linux', T('linux'), 'Linux · 64-bit', `<a class="btn" href="${DOWNLOAD_ASSETS.linuxAppImage}">AppImage →</a> <a class="btn" href="${DOWNLOAD_ASSETS.linuxDeb}">DEB →</a>`)}
+    <div class="dl-badges">
+      ${badge(DOWNLOAD_ASSETS.windows, '⬢ DOWNLOAD · WINDOWS X64', 'win')}
+      ${badge(DOWNLOAD_ASSETS.macArm, '🍎 DOWNLOAD · MACOS (APPLE SILICON)', 'mac')}
+      ${badge(DOWNLOAD_ASSETS.macIntel, '🍎 DOWNLOAD · MACOS (INTEL)', 'mac')}
+      ${badge(DOWNLOAD_ASSETS.linuxAppImage, '🐧 DOWNLOAD · LINUX APPIMAGE', 'linux')}
+      ${badge(DOWNLOAD_ASSETS.linuxDeb, '🐧 DOWNLOAD · LINUX DEB', 'deb')}
     </div>
-    <p class="dl-foot"><a href="${DOWNLOAD_ASSETS.checksums}">${esc(T('allDownloads'))}</a> · <a href="${RELEASES}">${esc(T('allDownloads')) === esc(T('allDownloads')) ? 'GitHub Releases' : ''}</a></p>
+    <p class="dl-foot"><a href="${DOWNLOAD_ASSETS.checksums}">${esc(T('allDownloads'))}</a> · <a href="${RELEASES}">GitHub Releases</a></p>
     <p class="muted">${esc(T('unsignedNote'))}</p>
+    <img class="hero-img" src="${new URL('screenshots/presentation.jpg', document.baseURI).href}" alt="Orbit presentation view" loading="lazy">
   </section>`;
 }
 
