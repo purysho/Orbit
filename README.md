@@ -92,3 +92,8 @@ For even rosters the circle method guarantees every pair meets exactly once acro
 ## License
 
 MIT — see [LICENSE](LICENSE). © Purysho.
+
+<!-- purysho-education-collection -->
+## Purysho education collection
+
+Explore the [classroom tool catalogue](https://purysho.github.io/#tools) and [developer portfolio](https://github.com/purysho). Consult this repository's licence, release notes and limitations before deployment.
